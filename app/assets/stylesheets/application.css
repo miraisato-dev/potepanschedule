@@ -13,3 +13,447 @@
  *= require_tree .
  *= require_self
  */
+
+
+/* 
+
+ header（濃紺バー）
+main
+ └─ container（中央・最大幅）
+     ├─ back link（← 一覧に戻る）
+     ├─ page-title + edit button（横並び）
+     └─ card（白い箱）
+         └─ table（詳細表示）
+
+
+          */
+
+
+*,
+::before,
+::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 24px;
+    position: relative;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    /* text-transform: uppercase; */
+    background-color: #f6f6f6;
+    letter-spacing: 0.08rem;
+}
+
+.header {
+    background-color: rgb(28, 29, 59);
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.header p {
+    color: #fff;
+    margin: 0;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 0.07em;
+}
+
+/* ボタン共通 */
+.btn {
+    padding: 8px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+
+/* width 共通  変数定義*/
+
+:root {
+    --content-width-narrow: 580px;
+    --content-width-wide: 840px;
+}
+
+
+
+
+
+/* ==========
+ページ上部（タイトル＋編集ボタン）
+============ */
+
+.page-header {
+    width: 100%;
+    max-width: var(--content-width-narrow);
+    /* 上部変数定義ずみ */
+    margin: 16px auto 16px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: #2563eb;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.page-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* 編集ボタン */
+
+.btn-primary {
+    border: 2px solid #2563eb;
+    color: #fff;
+    font-weight: bold;
+    background-color: #2563eb;
+}
+
+.btn-primary:hover {
+    filter: brightness(70%);
+}
+
+.links {
+    text-decoration: none;
+    color: #2563eb;
+}
+
+.links:hover {
+    filter: brightness(70%);
+}
+
+.btn-secondary {
+    border: 1px solid #e5e7eb;
+    text-decoration: none;
+    color: #000;
+    font-weight: bold;
+}
+
+
+
+
+
+
+
+/* =================
+index.html.erbのcss
+================== */
+
+.home-container {
+    max-width: 980px;
+    margin: 8px auto;
+    padding: 0 20px;
+}
+
+.index-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.index-header h1 {
+    font-size: 1.4rem;
+}
+
+
+.table {
+    background-color: #fff;
+}
+
+table {
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 0;
+    text-align: center;
+    border-collapse: collapse;
+    /* これがないと罫線がぶつぶつ切れる */
+}
+
+table th,
+table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* tdの一番最後はborder-bottomがいらない
+tr:last-child → 最後の行
+td → その行の中の すべての td
+border-bottom: none → 下線を消す
+👉 表の一番下の線だけ消える */
+tr:last-child td {
+    border-bottom: none;
+}
+
+
+.all-day-mark {
+    font-size: 2.5rem;
+    /* ← 大きさ調整 */
+    font-weight: bold;
+    margin-left: 4px;
+}
+
+
+.summary-card {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 24px 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    /* ← ここが超重要 .page-headerと同じ*/
+    margin: 20px auto 0;
+    /* 中央寄せ */
+    display: flex;
+    justify-content: space-between;
+}
+
+.summary-card p {
+    padding: 0 20px;
+}
+
+.count {
+    font-size: 1.2em;
+}
+
+.count-num {
+    font-size: 1.6em;
+    font-weight: 300;
+}
+
+
+
+
+
+
+
+
+
+/* ======================
+show.html.erbのcss
+======================= */
+
+
+
+/* ================
+            カード
+================= */
+
+.card {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    max-width: var(--content-width-wide);
+    /* 上部変数定義済み */
+    margin: 0 auto;
+    /* 中央寄せ */
+}
+
+.card-container {
+    max-width: 600px;
+    margin: 16px auto;
+}
+
+
+
+
+/* ============
+            main
+============== */
+
+.main {
+    width: 640px;
+    display: flex;
+    justify-content: center;
+    padding: 16px 20px;
+    margin: 10px auto;
+}
+
+.container {
+    width: 100%;
+    min-width: 1000px;
+}
+
+
+
+
+/* =============
+            table
+============== */
+
+.detail-table {
+    width: 100%;
+    border-collapse: collapse;
+    line-height: 2.5em;
+}
+
+.detail-table th {
+    width: 30%;
+    background-color: #f6f6f6;
+    text-align: left;
+    padding: 12px;
+    font-weight: 500;
+}
+
+.detail-table td {
+    padding: 12px;
+    background-color: #fff;
+}
+
+.detail-table tr,
+.detail-table td {
+    border: 1px solid #e5e7eb;
+}
+
+
+
+
+
+
+
+
+/* ======================
+_form.html.erbのcss
+======================= */
+
+.formpage-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+
+/* 全体を中央寄せ＋カード風 */
+.form-container {
+    margin: 18px auto;
+    padding: 32px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.formpage-container h1 {
+    font-size: 1.2rem;
+}
+
+/* 共通フォームグループ */
+.form-group {
+    margin-bottom: 24px;
+}
+
+/* ラベル */
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+/* テキスト・日付・テキストエリア */
+.form-group input[type="text"],
+.form-group input[type="date"],
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+/* メモ欄の高さ */
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* 開始日・終了日 横並び */
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+/* チェックボックス */
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: normal;
+}
+
+/* ボタンエリア */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* キャンセル */
+.btn.cancel {
+    border: 1px solid #ccc;
+    background: #fff;
+    color: #333;
+}
+
+/* 保存 */
+.btn.submit {
+    border: none;
+    background: #2563eb;
+    color: #fff;
+}
+
+/* *を必須のところにだけ */
+.form-group.required label::after {
+    content: " *";
+    color: #e11d48;
+    /* 赤 */
+    font-weight: bold;
+}
+
+/* title, start_date, end_dateのエラーメッセージ */
+.error-message {
+    color: red;
+    font-size: 0.8em;
+    margin-top: 4px;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* スケジュールデータの作成/編集に成功or失敗した場合には、
+フラッシュメッセージを表示してください      どこに書くのが正解なんだろう*/
+.flash {
+    max-width: 480px;
+    margin: 20px auto;
+    padding: 12px 16px;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.flash-notice {
+    background-color: #000;
+    color: #fff;
+    text-align: center;
+}
+
+.flash-alert {
+    background-color: #ff4949;
+    color: #fff;
+    text-align: center;
+}

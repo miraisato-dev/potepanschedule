@@ -1,0 +1,100 @@
+<div class="home-container">
+  <div class="index-header">
+    <h1>予定一覧</h1>
+    <p><%= link_to "新規追加", new_schedule_path, class: "btn btn-primary" %></p>
+  </div>
+
+<%# ＠schedulesはcontroller（app/controller/schedules_controller.rb)で定義したインスタンス変数 %>
+<%# .countでレコードの数を数える　予定が三件なら3 %>
+<%# 
+<%= %> 
+<%# はrubyの結果を画面に表示する %>
+
+<!--
+<ul>
+<%# each→ 配列を1つずつ取り出す
+schedule→ 1件分の予定（1レコード）
+<% %><%# → Rubyを書くけど画面には表示しない %>
+    <% @schedules.each do |schedule| %>
+
+        <%# schedule.title→ schedules テーブルの title カラム
+        <li>→ リストの1行
+        💡 予定が3件なら3行表示される %>
+        <li><%= schedule.title %></li>
+
+    <%# each ループ終了 %>
+    <% end %>
+</ul>
+-->
+
+<div class="table">
+  <table>
+    <thead>
+      <tr>
+        <th>id</th>
+        <th>タイトル</th>
+        <th>開始日</th>
+        <th>終了日</th>
+        <th>終日</th>
+        <th>更新日時</th>
+        <th></th>
+        <th></th>
+        <th></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @schedules.each do |schedule| %>
+        <tr>
+        <!-- ループ変数scheduleを使う
+        詳細・編集・削除リンクもlink_toでOK
+        link_toはrailsでリンクhtmlの<a>を作るためのメソッド
+        link_to は 「文字列」「行き先」「オプション」をまとめて安全にリンクにしてくれるRails専用メソッド-->
+          <td><%= schedule.id %></td>
+          <td><%= schedule.title %></td>
+          <td><%= schedule.start_date %></td>
+          <td><%= schedule.end_date %></td>
+          <td>
+            <!--erbの<%=%> の中では HTMLタグをそのまま書けない-->
+            <% if schedule.all_day %>
+              <span class="all-day-mark">○</span>
+          <% end %>
+          </td>
+          <!-- まずconfig/application.rbで日本時間設定に変更
+          その後見やすくしたいならto_fs(format string)を使う -->
+          <!-- HTML の <td> は 表の中の1つのマス（セル） を表す
+          この中には 文字でも数値でも、Ruby で生成した値でも OK
+          <%= %> の中に書いた Ruby のコードは HTML に置き換えられてブラウザに表示される ので、
+          <td><%= schedule.updated_at.to_fs(:datetime_jp) %></td>
+          schedule.updated_at の値（DateTime型）を
+          .to_fs(:datetime_jp) で文字列に整形して
+          <td> の中に書く → そのまま表のマスに表示される -->
+          <td><%= schedule.updated_at.to_fs(:datetime_jp) %></td>
+          <td><%= link_to "詳細", schedule_path(schedule), class: "links" %></td>
+          <td><%= link_to "編集", edit_schedule_path(schedule), class: "links"  %></td>
+          <!-- method: :delete → ブラウザのリンクだけど削除用リクエストに変えてくれる
+          data: { confirm: "本当に削除しますか？" } → 押す前に確認ダイアログを出す -->
+          <td>
+            <%= link_to "削除",
+              schedule_path(schedule),
+              class: "links delete-link",
+              data: { url: schedule_path(schedule)}
+            %>
+          <!--<%= link_to "削除", schedule_path(schedule), class: "links" , method: :delete, data: {confirm: "本当に削除しますか？"} %>-->
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  </div>
+  <div class="summary-card">
+    <p class="count">予定合計：
+      <span class="count-num">
+        <%= @schedules.count %>
+      </span>
+    件</p>
+  <!--Rails の to_s は「オブジェクトを文字列に変換する」ためのメソッド.  rails7以降はfs(format string)が推奨-->
+  <p class="today">本日の日付 <%= Date.today.to_fs %>
+  </div>
+</div>
+

@@ -1,0 +1,54 @@
+<div class="page-header">
+    <div class="page-header-top">
+        <%= link_to "← 一覧に戻る", schedules_path, class: "back-link" %>
+    </div>
+
+  <div class="page-title-row">
+    <h1><%= @schedule.title %></h1>
+    <!--@schedule の情報を1件だけ表示-->
+    <%= link_to "編集", edit_schedule_path(@schedule), class: "btn btn-primary" %>
+  </div>
+</div>
+
+<div class="card-container">
+  <div class="card">
+    <table class="detail-table">
+      <tr>
+        <th>開始日</th>
+        <td><%= @schedule.start_date %></td>
+      </tr>
+      <tr>
+        <th>終了日</th>
+        <td><%= @schedule.end_date %></td>
+      </tr>
+      <tr>
+        <th>終日</th>
+        <td>
+          <% if @schedule.all_day %>
+            <span class="all-day-mark">○</span>
+          <% end %>
+        </td>
+      </tr>
+      <tr>
+        <th>スケジュールメモ</th>
+        <td><%= @schedule.memo %></td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+
+
+
+<!--これをやめてtableにしたけどもしかしたらまたいるかもだから取っておく
+<p>開始日: <%= @schedule.start_date %></p>
+<p>終了日: <%= @schedule.end_date %></p>
+<p>終日: <%= @schedule.all_day ? "○" : "" %></p>
+<p>メモ: <%= @schedule.memo %></p>
+-->
+
+
+
+<!--編集ページや一覧ページへのリンクを置く 変更したので不必要になった
+<%= link_to "編集", edit_schedule_path(@schedule) %>
+<%= link_to "一覧に戻る", schedules_path %>-->
