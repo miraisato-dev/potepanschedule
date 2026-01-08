@@ -1,0 +1,12 @@
+<%# 新規作成ページ
+目的：ユーザーが予定を入力して create アクションに送るフォームを作る
+Rails では form helper を使うと便利 %>
+
+<div class="formpage-container">
+<h1>予定の新規追加</h1>
+
+<%#  render "form" → 部分テンプレート（partial）呼び出し renderメソッド
+部分テンプレート(partial) _form.html.erbを使う%>
+<%= render "form", schedule: @schedule %>
+<%# これはedit.html.erbと一緒 共通のテンプレート %>
+</div>

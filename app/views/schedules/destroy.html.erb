@@ -1,0 +1,5 @@
+<h1>Schedules#destroy</h1>
+
+<!--method: :delete → ブラウザのリンクだけどRailsが DELETE リクエストに変換
+data: { confirm: "..." } → 押す前に確認ダイアログ-->
+<%= link_to "削除", schedule_path(schedule), method: :delete, data: { confirm: "本当に削除しますか？" } %>

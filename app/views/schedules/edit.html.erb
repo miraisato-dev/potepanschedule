@@ -1,0 +1,12 @@
+<%# 編集ページ
+目的：ユーザーが入力した予定を...
+Rails では form helper を使うと便利 %>
+
+<div class="formpage-container">
+<h1>予定を編集してください</h1>
+
+<%# render "form" → 部分テンプレート（partial）呼び出し renderメソッド
+部分テンプレート(partial) _form.html.erbを使う %>
+<%= render "form", schedule: @schedule %>
+<%# これはnew.html.erbと一緒 共通のテンプレート %>
+</div>

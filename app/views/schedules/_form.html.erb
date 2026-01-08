@@ -1,0 +1,90 @@
+<!---========view/schedule/edit.html.erb===========-->
+
+<div class="form-container">
+<!--form_with model: schedule → 新規作成か編集かをRailsが自動で判断-->
+  <%= form_with model: schedule do |f| %>
+
+    <div class="form-group required">
+      <%= f.label :title, "タイトル" %>
+      <!--f.text_field や f.date_field は @schedule の値を初期値として表示-->
+      <%= f.text_field :title , placeholder: "タイトル" %>
+
+      <% if schedule.errors[:title].any? %>
+        <p class="error-message">
+          Title <%= schedule.errors[:title].first %>
+        </p>
+      <% end %>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group required">
+        <%= f.label :start_date, "開始日" %>
+        <%= f.date_field :start_date, placeholder: "---- / -- / --" %>
+
+        <% if schedule.errors[:start_date].any? %>
+          <p class="error-message">
+            <%= schedule.errors[:start_date].first %>
+          </p>
+        <% end %>
+      </div>
+
+      <div class="form-group required">
+        <%= f.label :end_date, "終了日" %>
+        <%= f.date_field :end_date, placeholder: "---- / -- / --"  %>
+
+        <% if schedule.errors[:end_date].any? %>
+          <p class="error-message">
+            <%= schedule.errors[:end_date].first %>
+          </p>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="form-group checkbox-group">
+      <label>
+        <%= f.check_box :all_day %>
+        終日の場合はチェックを入れます
+      </label>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :memo, "スケジュールメモ" %>
+      <%= f.text_area :memo, placeholder: "メモを入力する" %>
+    </div>
+
+    <div class="form-actions">
+      <!-- キャンセルは submit ではなく link_to を使う
+    （保存しない＝フォーム送信しない） -->
+      <%# bootstrap風 %>
+      <%= link_to "キャンセル", schedules_path, class: "btn btn-secondary" %>
+      <%# 送信すると update アクションに飛ぶ %>
+      <%= f.submit "保存", class: "btn btn-primary" %>
+      <!--<%= link_to "キャンセル", schedules_path %>
+      <%= f.submit "保存" %>-->
+    </div>
+
+  <% end %>
+</div>
+
+
+
+
+
+
+
+
+
+
+<%# スケジュールデータの作成/編集に成功or失敗した場合には、
+    フラッシュメッセージを表示してください %>
+
+    <% if alert %>
+      <div class="flash flash-alert">
+        <%= alert %>
+      </div>
+    <% end %>
+
+
+
+    
+    
